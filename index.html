@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="TLS Tec — Mobile invoice, quotation, warranty, barcode serial scanner, and private Google Drive backup app for CCTV & electrical wiring services."
+    />
+    <title>TLS Tec — CCTV &amp; Wiring Invoice App</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f6f8;
+        --surface: #ffffff;
+        --border: #e4e6eb;
+        --dark: #0f172a;
+        --text: #202127;
+        --muted: #656975;
+        --brand: #e51d2a;
+        --brand-dark: #bd1723;
+        --brand-soft: #fdebed;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.6;
+      }
+      a {
+        color: var(--brand-dark);
+      }
+      .hero {
+        background: linear-gradient(135deg, #0b0d12 0%, #171c2b 65%, #2a1218 100%);
+        color: #ffffff;
+        padding: 48px 20px 56px;
+        border-bottom: 3px solid var(--brand);
+      }
+      .container {
+        max-width: 920px;
+        margin: 0 auto;
+      }
+      .brand-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 28px;
+      }
+      .logo-wordmark {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 4px;
+        font-size: 28px;
+        font-weight: 900;
+        letter-spacing: -0.5px;
+      }
+      .logo-tls {
+        color: var(--brand);
+      }
+      .logo-tec {
+        color: #ffffff;
+      }
+      .version-pill {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        font-size: 12px;
+        font-weight: 700;
+        color: #e2e8f0;
+      }
+      .hero h1 {
+        margin: 0 0 12px;
+        font-size: clamp(28px, 5vw, 42px);
+        line-height: 1.2;
+        letter-spacing: -0.4px;
+      }
+      .hero p {
+        margin: 0 0 26px;
+        max-width: 680px;
+        color: #cbd5e1;
+        font-size: 16px;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 20px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: opacity 0.15s ease;
+      }
+      .btn:hover {
+        opacity: 0.9;
+      }
+      .btn-primary {
+        background: var(--brand);
+        color: #ffffff;
+      }
+      .btn-outline {
+        background: rgba(255, 255, 255, 0.08);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+      }
+      main {
+        padding: 32px 20px 48px;
+      }
+      .section-title {
+        margin: 0 0 16px;
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--dark);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 14px;
+        margin-bottom: 28px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+      }
+      .card-badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 8px;
+        background: var(--brand-soft);
+        color: var(--brand-dark);
+        font-size: 12px;
+        font-weight: 800;
+        margin-bottom: 10px;
+      }
+      .card h3 {
+        margin: 0 0 6px;
+        font-size: 16px;
+        color: var(--dark);
+      }
+      .card p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 24px clamp(18px, 4vw, 32px);
+        margin-bottom: 22px;
+      }
+      .panel h2 {
+        margin: 0 0 10px;
+        font-size: 20px;
+        color: var(--dark);
+      }
+      .panel p,
+      .panel li {
+        font-size: 14.5px;
+        color: var(--text);
+      }
+      .panel ul {
+        margin: 10px 0 0;
+        padding-left: 20px;
+      }
+      .panel li {
+        margin-bottom: 6px;
+      }
+      .privacy-highlight {
+        background: #fff7f7;
+        border-color: #fecaca;
+      }
+      .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+        margin-top: 12px;
+      }
+      .contact-box {
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+      }
+      .contact-box strong {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--dark);
+        font-size: 14px;
+      }
+      .contact-box span {
+        display: block;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+      footer {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 0 20px 36px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .footer-links {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <div class="brand-row">
+          <div class="logo-wordmark" aria-label="TLS Tec">
+            <span class="logo-tls">TLS</span><span class="logo-tec">Tec</span>
+          </div>
+          <span class="version-pill">Android Business App · v1.1.0</span>
+        </div>
+        <h1>CCTV &amp; Electrical Wiring Invoice Manager</h1>
+        <p>
+          TLS Tec is an offline-first mobile utility built for TLS Technology by RDK (Pvt) Ltd.
+          Manage products, quotations, invoices, serial numbers, warranty terms, monthly reports,
+          and private Google Drive database backups from one phone.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="./privacy-policy.html">Read Privacy Policy</a>
+          <a class="btn btn-outline" href="#google-drive">Google Drive Backup Info</a>
+          <a class="btn btn-outline" href="#contact">Contact Developer</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <h2 class="section-title">What TLS Tec Does</h2>
+        <div class="grid">
+          <div class="card">
+            <span class="card-badge">Invoicing</span>
+            <h3>CCTV &amp; Wiring Invoices</h3>
+            <p>
+              Generate numbered PDF invoices with discounts, instalment advance payments, live
+              balance tracking, and back-dated billing support.
+            </p>
+          </div>
+          <div class="card">
+            <span class="card-badge">Quotations</span>
+            <h3>Estimates to Invoices</h3>
+            <p>
+              Prepare professional CCTV and electrical wiring quotations, share PDFs with clients,
+              and convert approved quotations into invoices in one tap.
+            </p>
+          </div>
+          <div class="card">
+            <span class="card-badge">Camera Scanner</span>
+            <h3>Barcode S/N Scanning</h3>
+            <p>
+              Scan serial number barcodes directly from CCTV camera and DVR boxes using the phone
+              camera, automatically matching quantities.
+            </p>
+          </div>
+          <div class="card">
+            <span class="card-badge">Warranty</span>
+            <h3>English + සිංහල Terms</h3>
+            <p>
+              Print customizable bilingual warranty conditions on invoices containing warrantied
+              equipment, saved per invoice for accurate reprints.
+            </p>
+          </div>
+          <div class="card">
+            <span class="card-badge">Reports</span>
+            <h3>Monthly Sales &amp; Dues</h3>
+            <p>
+              Track monthly gross sales, discounts, net sales, payments collected, unpaid balances,
+              and send WhatsApp payment reminders.
+            </p>
+          </div>
+          <div class="card">
+            <span class="card-badge">Backups</span>
+            <h3>Private Cloud &amp; Device Backup</h3>
+            <p>
+              Store all records locally in SQLite and back up or restore safely using your own
+              Google Drive account or local backup files.
+            </p>
+          </div>
+        </div>
+
+        <section id="google-drive" class="panel privacy-highlight">
+          <h2>Google Sign-In &amp; Google Drive Data Usage</h2>
+          <p>
+            TLS Tec works completely offline on your device and does not send your business records
+            to any RDK server. Connecting a Google account is optional and used strictly for
+            personal backup and restore:
+          </p>
+          <ul>
+            <li>
+              <strong>Private App Data Only:</strong> Uses only the
+              <code>https://www.googleapis.com/auth/drive.appdata</code> scope, which allows TLS Tec
+              to read and write only its own hidden backup file (<code>tls_tec_backup.db</code>) in
+              your Google Drive. It cannot view or access any of your other Google Drive files.
+            </li>
+            <li>
+              <strong>User-Controlled:</strong> Backups upload only when you tap
+              <em>Backup Now</em> or enable scheduled automatic backups in Settings.
+            </li>
+            <li>
+              <strong>No Sharing or Ads:</strong> Google user data is never sold, shared with third
+              parties, or used for advertising.
+            </li>
+          </ul>
+          <p style="margin-top: 14px; margin-bottom: 0;">
+            Full details are available in our
+            <a href="./privacy-policy.html"><strong>TLS Tec Privacy Policy</strong></a>.
+          </p>
+        </section>
+
+        <section id="contact" class="panel">
+          <h2>Support &amp; Contact</h2>
+          <p style="margin-top: 0; color: var(--muted);">
+            Have a question about TLS Tec, Google Drive backup, or privacy? Reach out using the
+            details below.
+          </p>
+          <div class="contact-grid">
+            <div class="contact-box">
+              <strong>Developer — RDK (Pvt) Ltd.</strong>
+              <span>Email: <a href="mailto:info.rdksoftware@gmail.com">info.rdksoftware@gmail.com</a></span>
+              <span>Developer: <a href="mailto:rushiru.dev@gmail.com">rushiru.dev@gmail.com</a></span>
+              <span>Website: <a href="https://www.rdksoftware.com">www.rdksoftware.com</a></span>
+            </div>
+            <div class="contact-box">
+              <strong>Business — TLS Technology</strong>
+              <span>Kerewa, Karandeniya, Sri Lanka</span>
+              <span>Tel: 077 100 9727 / 071 634 6166</span>
+              <span>Email: <a href="mailto:tlsandaruwan@gmail.com">tlsandaruwan@gmail.com</a></span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 RDK (Pvt) Ltd. · TLS Tec</span>
+      <div class="footer-links">
+        <a href="./privacy-policy.html">Privacy Policy</a>
+        <a href="https://www.rdksoftware.com">RDK Software</a>
+      </div>
+    </footer>
+  </body>
+</html>
